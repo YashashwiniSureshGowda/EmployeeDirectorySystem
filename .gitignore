@@ -1,0 +1,21 @@
+# Visual Studio / .NET Core
+[Bb]in/
+[Oo]bj/
+*.csproj.user
+*.dbmdl
+*.jfm
+# C# User Secrets
+.vscode/
+# NuGet packages
+*.nupkg
+# .NET build output for the backend
+**/*/[Bb]in/
+**/*/[Oo]bj/
+
+# Node.js/Frontend dependencies
+/frontend/employee-ui/node_modules
+/frontend/employee-ui/dist
+.DS_Store
+
+# Environment variables 
+.env

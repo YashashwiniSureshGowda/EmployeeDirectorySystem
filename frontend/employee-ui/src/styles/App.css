@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Buttons and Primary elements - Light/Medium Purple */
+  --primary-gradient: linear-gradient(135deg, #D0B0F4 0%, #8458B3 100%); 
+  --success-color: #10b981; 
+  --danger-color: #ef4444; 
+  --warning-color: #f59e0b; 
+  --info-color: #D0B0F4;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Global Styles ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ========== App Container (Solid Dark Background) ========== */
+.app-container {
+  min-height: 100vh;
+  /* SOLID DARK BACKGROUND */
+  background: #494D5F; 
+  position: relative;
+  padding-bottom: 40px;
+}
+
+.app-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Subtle dark/medium purple overlay */
+  background: radial-gradient(circle at 20% 50%, rgba(132, 88, 179, 0.3), transparent 50%),
+              radial-gradient(circle at 80% 80%, rgba(208, 176, 244, 0.15), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== Header (White/Light Text on Dark BG) ========== */
+.app-header {
+  animation: fadeInDown 0.8s ease-out;
+  margin-bottom: 3rem;
+  color: white; 
+}
+
+.header-icon {
+  font-size: 4rem;
+  color: white;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+.gradient-text {
+  /* Pure white gradient for contrast */
+  background: linear-gradient(135deg, #ffffff 0%, #E5EAF5 100%); 
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+/* ========== Cards (White/Light Boxes) ========== */
+.modern-card {
+  /* White-ish box background */
+  background: #E5EAF5; 
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  transition: var(--transition);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.modern-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+}
+
+.gradient-card {
+  /* FIRST BOX WITH GRADIENT */
+  background: linear-gradient(135deg, #c6bade 0%, #c6bade 100%);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white; /* Ensure content is readable */
+}
+
+/* ========== Form Styles (Dark Text on Light Box) ========== */
+.form-title {
+  color: #494D5F; /* Dark text on light card */
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.form-label {
+  /* FORM LABELS ARE NOW WHITE */
+  font-weight: 600;
+  color: white; 
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.form-control {
+  border: 2px solid #D0B0F4;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  transition: var(--transition);
+  color: #494D5F;
+  /* If the form-control is inside a .modern-card, it will use the dark text color. 
+     If it's inside a .gradient-card, you might need to make the input background light to see the text. 
+     For now, assuming it's on the light card: */
+  background-color: white; 
+}
+
+.form-control:focus {
+  border-color: #8458B3;
+  box-shadow: 0 0 0 3px rgba(132, 88, 179, 0.1);
+  outline: none;
+}
+
+.form-control.is-invalid {
+  border-color: var(--danger-color);
+}
+
+.invalid-feedback {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  color: var(--danger-color); 
+}
+
+small.text-muted {
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 4px;
+  color: #8458B3; 
+}
+
+/* ========== Buttons (Purple Colors) ========== */
+.btn {
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 12px 24px;
+  transition: var(--transition);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  /* Light to Medium Purple gradient */
+  background: linear-gradient(135deg,#db7bab 0%, #de5499 100%); 
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(132, 88, 179, 0.4);
+}
+
+.btn-outline-secondary {
+  /* Dark Purple/Grey for outline */
+  border: 2px solid #494D5F; 
+  color: white;
+  background: #494D5F;
+}
+
+.btn-outline-secondary:hover {
+  background: #D0B0F4;
+  color: #494D5F; 
+  transform: translateY(-2px);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  font-weight: 600;
+}
+
+.btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+}
+
+.btn-outline-light {
+  border: 2px solid white;
+  color: white;
+  background: transparent;
+}
+
+.btn-outline-light:hover {
+  background: white;
+  color: #8458B3; 
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========== Search Container (Light/White on Dark) ========== */
+.search-container {
+  margin-bottom: 2rem;
+}
+
+.input-group-text {
+  background: #E5EAF5;
+  border: 2px solid #D0B0F4;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  color: #494D5F;
+}
+
+.input-group .form-control {
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+}
+
+/* ========== Table Styles (Dark BG Header) ========== */
+.table-responsive {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.employee-table {
+  width: 100%;
+  margin-bottom: 0;
+  background-color: #ffffff;
+}
+
+.employee-table thead {
+  background: linear-gradient(135deg, #494D5F 0%, #8458B3 100%);
+  color: white;
+}
+
+.employee-table thead th {
+  padding: 1rem;
+  font-weight: 600;
+  border: none;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.5px;
+}
+
+.employee-table tbody tr {
+  animation: fadeInUp 0.4s ease-out backwards;
+  transition: var(--transition);
+  border-bottom: 1px solid #D0B0F4;
+  color: #494D5F;
+}
+
+.employee-table tbody tr:hover {
+  background: #f1f1f1;
+  transform: scale(1.01);
+}
+
+.employee-table tbody td {
+  padding: 1rem;
+  vertical-align: middle;
+}
+
+/* ========== Employee Avatar ========== */
+.employee-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #8458B3;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+  box-shadow: 0 4px 12px rgba(132, 88, 179, 0.3);
+}
+
+/* ========== Badges ========== */
+.badge {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.badge.bg-info {
+  background-color: #D0B0F4 !important;
+  color: #494D5F;
+}
+
+.badge.bg-secondary {
+  background-color: #8458B3 !important;
+  color: white;
+}
+
+.badge.bg-success {
+  background-color: var(--success-color) !important;
+  color: white;
+}
+
+.badge.bg-warning {
+  background-color: var(--warning-color) !important;
+  color: #000;
+}
+
+.badge.bg-primary {
+  background: var(--primary-gradient) !important;
+  color: white;
+}
+
+/* ========== Footer (Light Text on Dark BG) ========== */
+footer {
+  font-size: 0.9rem;
+  padding: 20px 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ========== Custom Scrollbar ========== */
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #D0B0F4 0%, #8458B3 100%);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #494D5F;
+}
+
+/* Animations and Responsive Design remain unchanged */
+/* ... (Keep existing @keyframes and @media blocks) */
